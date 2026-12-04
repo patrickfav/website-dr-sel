@@ -133,6 +133,13 @@ vacation:
         url: https://www.google.com/search?q=praktische+%C3%A4rzte+1190
         address:
         tel:
+    - start_date: 2026-12-07
+      end_date: 2026-12-13
+      substitute:
+        name: Praktische Ärzte 1190
+        url: https://www.google.com/search?q=praktische+%C3%A4rzte+1190
+        address:
+        tel:
 covid:
   enabled: false
 
