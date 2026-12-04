@@ -1498,11 +1498,17 @@ body.is-menu-visible {
 
   .site-title {
     @include vendor('transition', 'opacity #{_duration(transitions)} ease');
+    color: _palette(fg-bold);
+    font-family: _font(family);
+    font-size: inherit;
+    font-weight: _font(weight-extrabold);
     height: inherit;
     left: 1.25em;
+    letter-spacing: _size(letter-spacing-alt);
     line-height: inherit;
     position: absolute;
     top: 0;
+    text-transform: uppercase;
 
     a {
       border: 0;
@@ -1610,6 +1616,17 @@ body.is-menu-visible {
   overflow: hidden;
   position: relative;
   text-align: center;
+
+  .preview-marker {
+    font-size: 0.7em;
+    left: 1.5em;
+    letter-spacing: _size(letter-spacing-alt);
+    opacity: 0.8;
+    position: absolute;
+    text-transform: uppercase;
+    top: 1.5em;
+    z-index: 1;
+  }
 
   @media print {
     height: 25em;
