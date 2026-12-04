@@ -502,11 +502,6 @@ input[type="radio"] {
   opacity: 1.0;
 }
 
-.formerize-placeholder {
-  color: _palette(fg-light) !important;
-  opacity: 1.0;
-}
-
 /* Box */
 
 .box {
@@ -1245,10 +1240,6 @@ button,
   }
 
   :-ms-input-placeholder {
-    color: _palette($p, fg-light) !important;
-  }
-
-  .formerize-placeholder {
     color: _palette($p, fg-light) !important;
   }
 

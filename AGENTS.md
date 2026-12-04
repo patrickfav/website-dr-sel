@@ -42,8 +42,7 @@ These instructions apply to the whole repository. There are no nested
   vacation/sickness notices, and JavaScript fragments.
 - `_plugins/`: custom Liquid filters and cache-busting/version helpers loaded
   during the local/CI Jekyll build.
-- `css/main.scss`: primary Sass entry point. `css/ie8.scss` and `css/ie9.scss`
-  are legacy browser stylesheets.
+- `css/main.scss`: primary Sass entry point.
 - `_sass/`: shared Sass variables, functions, mixins, layout helpers, and the
   custom icon font styles.
 - `js/scripts.js`: Jekyll-assembled JavaScript entry point; it includes the
@@ -158,7 +157,7 @@ explicit task.
 - Keep the YAML front matter at the top of `css/main.scss` and `js/scripts.js`;
   Jekyll uses it to process those files and their Liquid expressions.
 - Put shared theme changes in `_sass/` and page-specific selectors in
-  `css/main.scss`. Keep the IE8/IE9 files limited to their compatibility role.
+  `css/main.scss`.
 - Avoid replacing the vendored legacy libraries in `_includes/js/` unless the
   task specifically requires it. Changes to those files affect the assembled
   `js/scripts.js` output and its cache-busting hash.
