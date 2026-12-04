@@ -48,4 +48,4 @@ webp:
   formats: [".jpeg", ".jpg"]
   gifs: [".gif"]
   regenerate: false
-  exclude: ['banner2.jpg', 'banner2_blur.jpg']
+  exclude: []

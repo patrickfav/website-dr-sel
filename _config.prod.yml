@@ -49,5 +49,5 @@ webp:
 
   # List of files or directories to exclude
   # e.g. custom or hand generated webp conversion files
-  exclude: ['banner2.jpg', 'banner2_blur.jpg']
+  exclude: []
 ############################################################
