@@ -7,33 +7,39 @@ on:
   pull_request: {}
   workflow_dispatch: {}
   schedule:
-    - cron: '28 4 * * SUN,TUE,THU' # run 2:14 am every day
+    - cron: '28 4 * * SUN,TUE,THU' # Run at 04:28 UTC on Sundays, Tuesdays, and Thursdays.
 
-env:
-  NOKOGIRI_USE_SYSTEM_LIBRARIES: true # speeds up installation of html-proofer
+permissions:
+  contents: read
+
+concurrency:
+  group: site-deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build_and_deploy:
     name: Build Site and Deploy
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
+      - name: Check out repository
         uses: actions/checkout@v6
         with:
-          fetch-depth: 0
-      - uses: ruby/setup-ruby@v1
+          fetch-depth: 1
+      - name: Set up Ruby and install dependencies
+        uses: ruby/setup-ruby@v1
         with:
-          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-      - name: Build Site with Jekyll (production)
+          ruby-version: .ruby-version
+          bundler-cache: true
+      - name: Build production site
         if: github.ref == 'refs/heads/main'
         run: JEKYLL_ENV=production bundle exec jekyll build -t --config "_config.yml,_config.prod.yml"
-      - name: Build Site with Jekyll (development)
-        if: github.event_name == 'pull_request'
+      - name: Build preview site
+        if: github.ref != 'refs/heads/main'
         run: bundle exec jekyll build -t --config "_config.yml,_config.prod.yml"
-      - name: Run htmlproofer
+      - name: Check generated HTML and links
         run: |
           bundle exec htmlproofer ./_site --allow-missing-href --allow-hash-href --ignore-status-codes 301,302,999 --ignore_urls "https://www.linkedin.com/in/beate-selwicka-wienerroither-b5083281/"
-      - name: Deploy Cloudflare Worker
+      - name: Deploy to Cloudflare Workers
         id: cloudflare-deploy-prod
         if: github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v4

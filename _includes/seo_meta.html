@@ -48,13 +48,7 @@
       "knowsLanguage": ["DE","EN"],
       "openingHoursSpecification": [
           {% if site.data.global.hours.enabled_by_appointment_only %}
-          {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-              "opens": "00:00",
-              "closes": "00:00",
-              "description": "Nur nach terminlicher Absprache geöffnet."
-          }
+
           {% else %}
           {
               "@type": "OpeningHoursSpecification",
@@ -64,7 +58,7 @@
           },
           {
               "@type": "OpeningHoursSpecification",
-              "dayOfWeek": "Thursday",
+          "dayOfWeek": "Tuesday",
               "opens": "{{ site.data.global.hours.spec.tuesday.start }}",
               "closes": "{{ site.data.global.hours.spec.tuesday.end }}"
           },
@@ -76,7 +70,7 @@
           },
           {
               "@type": "OpeningHoursSpecification",
-              "dayOfWeek": "Tuesday",
+          "dayOfWeek": "Thursday",
               "opens": "{{ site.data.global.hours.spec.thursday.start }}",
               "closes": "{{ site.data.global.hours.spec.thursday.end }}"
           },
@@ -94,19 +88,26 @@
               "@type": "OpeningHoursSpecification",
               "opens": "00:00",
               "closes": "00:00",
-              "validFrom": "{{ site.data.global.sickness.from | date: "%y-%m-%d" }}",
-              "validThrough": "{{ site.data.global.sickness.until | date: "%y-%m-%d" }}"
+              "validFrom": "{{ site.data.global.sickness.from | date: "%Y-%m-%d" }}",
+              "validThrough": "{{ site.data.global.sickness.until | date: "%Y-%m-%d" }}"
           }
       {% else %}
           {% assign sorted_list = site.data.global.vacation.list | sort:"end_date" %}
+          {% assign nowTimestamp = 'now' | date: "%s" %}
+          {% assign emitted_vacation = false %}
           {% for vacInfo in sorted_list %}
+          {% assign endTimestamp = vacInfo.end_date | date: "%s" %}
+          {% if endTimestamp > nowTimestamp %}
+          {% if emitted_vacation %},{% endif %}
           {
               "@type": "OpeningHoursSpecification",
               "opens": "00:00",
               "closes": "00:00",
               "validFrom": "{{ vacInfo.start_date | date: "%Y-%m-%d" }}",
               "validThrough": "{{ vacInfo.end_date | date: "%Y-%m-%d" }}"
-          }{% if forloop.last == false %}, {% endif %}
+          }
+          {% assign emitted_vacation = true %}
+          {% endif %}
           {% endfor %}
       {% endif %}
       ]

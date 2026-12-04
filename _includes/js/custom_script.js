@@ -14,10 +14,6 @@
 	});
 
     $(window).on('load', function() {
-	    $('picture.lazy').Lazy({
-		    scrollDirection: 'vertical',
-            threshold: 750
-        });
 		window.setTimeout(function() {
 		    $('body').removeClass('is-loading');
 		}, 50);
@@ -64,6 +60,16 @@
 				});
 
 		// Menu.
+		var $menuToggle = $('.menuToggle');
+		$menuToggle.on('click', function() {
+			window.setTimeout(function() {
+				$menuToggle.attr('aria-expanded', $body.hasClass('is-menu-visible') ? 'true' : 'false');
+			}, 0);
+		});
+		$(document).on('keydown', function(event) {
+			if (event.key === 'Escape')
+				$menuToggle.attr('aria-expanded', 'false');
+		});
 			$('#menu')
 				.append('<a href="#menu" class="close"></a>')
 				.appendTo($body)

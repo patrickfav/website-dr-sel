@@ -1471,6 +1471,20 @@ body.is-menu-visible {
 
 /* Header */
 
+.skip-link {
+  background: _palette(bg);
+  color: _palette(fg-bold);
+  left: 1em;
+  padding: 0.75em 1em;
+  position: absolute;
+  top: -5em;
+  z-index: 10000;
+
+  &:focus {
+    top: 1em;
+  }
+}
+
 #header {
   @include vendor('transition', 'background-color #{_duration(transitions)} ease');
   background: _palette(bg);
@@ -1482,7 +1496,7 @@ body.is-menu-visible {
   width: 100%;
   z-index: _misc(z-index-base);
 
-  h1 {
+  .site-title {
     @include vendor('transition', 'opacity #{_duration(transitions)} ease');
     height: inherit;
     left: 1.25em;
@@ -1577,7 +1591,7 @@ body.is-menu-visible {
   &.alt {
     background: transparent;
 
-    h1 {
+    .site-title {
       @include vendor('pointer-events', 'none');
       opacity: 0;
     }

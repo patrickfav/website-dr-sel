@@ -9,12 +9,16 @@
 
   <body class="landing">
 
+    <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
     <!-- Page Wrapper -->
     <div id="page-wrapper">
 
       {% include header.html %}
 
-      {{ content }}
+      <main id="main-content">
+        {{ content }}
+      </main>
 
       {% include footer.html %}
 

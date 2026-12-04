@@ -38,7 +38,7 @@ barrierefrei zugänglich.</small>
 Nur nach vorheriger Terminvereinbarung.
 {% else %}
 
-| Tag        | Öffungszeiten                                                                                      |
+| Tag        | Öffnungszeiten                                                                                     |
 |------------|----------------------------------------------------------------------------------------------------|
 | Montag     | {{ site.data.global.hours.spec.monday.start }} - {{ site.data.global.hours.spec.monday.end }}      |
 | Dienstag   | {{ site.data.global.hours.spec.tuesday.start }} - {{ site.data.global.hours.spec.tuesday.end }}    |
@@ -54,8 +54,8 @@ Nur nach vorheriger Terminvereinbarung.
 
 ### Anfahrt
 
-Mit dem Auto erwartetet Sie eine Vielzahl an öffentlichen Parkplätzen in Kurzparkzonen. 
-Außerdem ist die Praxis erreichbar durch folgende öffentliches Verkehrsmittel:
+Mit dem Auto erwartet Sie eine Vielzahl an öffentlichen Parkplätzen in Kurzparkzonen.
+Außerdem ist die Praxis mit folgenden öffentlichen Verkehrsmitteln erreichbar:
 
 
 | Linie | Haltestelle                  | Gehzeit |
@@ -67,7 +67,7 @@ Außerdem ist die Praxis erreichbar durch folgende öffentliches Verkehrsmittel:
 
 ## Hausbesuche
 
-Hausbesuche werden von Montag bis Freitags tagsüber nach telefonische Vereinbarung während der Ordinationszeit unter {{ site.data.global.contact.tel | tel_link }} durchgeführt. Nächtens, am Wochende sowie an
+Hausbesuche werden montags bis freitags tagsüber nach telefonischer Vereinbarung während der Ordinationszeit unter {{ site.data.global.contact.tel | tel_link }} durchgeführt. Nächtens, am Wochenende sowie an
 Feiertagen steht Ihnen der {{ "https://www.aekwien.at/aerztefunkdienst-141" | external_link: 'Ärzte Notdienst'}} zur Verfügung.
 
 ## Weiterführende Links

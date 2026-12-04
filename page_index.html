@@ -8,12 +8,12 @@ internal_id: index
 <!-- Banner -->
 <section id="banner">
     <div class="inner">
-        <h2>
+        <h1>
             {% if jekyll.environment == "development" %}
             DEVELOPMENT PREVIEW |
             {% endif %}
             {{ page.page_header }}
-        </h2>
+        </h1>
         <p>{{ site.description }}</p>
     </div>
     <a href="#one" class="more scrolly">Ordination</a>
@@ -109,7 +109,7 @@ internal_id: index
 
             <h5>Aktuelle Einschränkungen</h5>
             <p>
-                Die Ordination is aktuell für Sie geöffnet jedoch mit einigen Einschränkungen:
+                Die Ordination ist aktuell für Sie geöffnet, jedoch mit einigen Einschränkungen:
             </p>
             <ul>
                 <li>- Zugang nur mit <strong>FFP2-Maske</strong>.</li>
@@ -132,9 +132,9 @@ internal_id: index
 
             <small>01.02.2025</small><br>
 
-            <h2>Neueröffnung als Wahlarztordination</h2>
+            <h2>Neueröffnung als Wahlärztin</h2>
             <p>
-                Ich freue mich, Sie ab sofort in neuer Form als Wahlarzt begrüßen zu dürfen. Wie bereits im letzten Jahr angekündigt, musste ich meinen Kassenvertrag aufgrund festgelegter Altersgrenzen zurücklegen.
+                Ich freue mich, Sie ab sofort in neuer Form als Wahlärztin begrüßen zu dürfen. Wie bereits im letzten Jahr angekündigt, musste ich meinen Kassenvertrag aufgrund festgelegter Altersgrenzen zurücklegen.
             </p>
             <p>
                 Dank flexibler Terminvereinbarung kann ich mich nun noch individueller auf Ihre Bedürfnisse einstellen. Selbstverständlich biete ich Ihnen weiterhin die bestmögliche medizinische Betreuung – in einem vertrauten und persönlichen Rahmen.
@@ -150,10 +150,9 @@ internal_id: index
     {% if site.data.global.has_kassenvertrag %}
     <section class="spotlight">
         <div class="image">
-            <picture class="lazy">
-                <data-src srcset="{{ '/images/pic01.webp' | prepend: site.baseurl }}" type="image/webp"></data-src>
-                <data-src srcset="{{ '/images/pic01.jpg' | prepend: site.baseurl }}" type="image/jpeg"></data-src>
-                <data-img src="{{ '/images/pic01.jpg' | prepend: site.baseurl }}" alt="Passendes Bild zum Text"></data-img>
+            <picture>
+                <source srcset="{{ '/images/pic01.webp' | prepend: site.baseurl }}" type="image/webp">
+                <img src="{{ '/images/pic01.jpg' | prepend: site.baseurl }}" alt="" loading="lazy" decoding="async">
             </picture>
         </div>
         <div class="content">
@@ -168,14 +167,13 @@ internal_id: index
     {% endif %}
     <section class="spotlight">
         <div class="image" >
-            <picture class="lazy">
-                <data-src srcset="{{ '/images/pic01.webp' | prepend: site.baseurl }}" type="image/webp"></data-src>
-                <data-src srcset="{{ '/images/pic01.jpg' | prepend: site.baseurl }}" type="image/jpeg"></data-src>
-                <data-img  src="{{ '/images/pic01.jpg' | prepend: site.baseurl }}" alt="Stock Foto passend zum Text."></data-img>
+            <picture>
+                <source srcset="{{ '/images/pic01.webp' | prepend: site.baseurl }}" type="image/webp">
+                <img src="{{ '/images/pic01.jpg' | prepend: site.baseurl }}" alt="" loading="lazy" decoding="async">
             </picture>
         </div>
         <div class="content">
-            <h2>Wahlarzt</h2>
+            <h2>Wahlärztin</h2>
             <p>Als freiberufliche Ärztin ohne Kassenvertrag werden meine Leistungen direkt von den Patienten und Patientinnen übernommen. Bei Fragen stehe ich Ihnen gerne zur Verfügung.
             </p>
         </div>
@@ -197,7 +195,7 @@ internal_id: index
             <li class="icon iconfont-notes-medical">
                 <h3>Vorsorge-Untersuchung</h3>
                 <p>Risiken aufgrund Ihres persönlichen Lebensstils
-                    erkennen und durch Früherkennung die Heilungschancen wesentlich verbessert.</p>
+                    erkennen und durch Früherkennung die Heilungschancen wesentlich verbessern.</p>
             </li>
 
             <li class="icon iconfont-stethoscope">
